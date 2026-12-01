@@ -310,3 +310,8 @@ document.querySelectorAll('[data-checklist]').forEach(list => {
   }));
   update(false);
 });
+
+// workshop clips: silent loops; keep them still for people who turn off motion
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+}

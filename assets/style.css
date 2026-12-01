@@ -680,6 +680,20 @@ footer{background:var(--night);color:var(--muted-dark);padding:72px 0 28px;overf
   .ck-assets{grid-template-columns:1fr}
   .ck-get .btn{width:100%;justify-content:center}
 }
+/* ---------- Talk / workshop gallery (services/training-workshops) ---------- */
+.talk-photos{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:14px;margin-top:36px}
+.talk-photos figure{margin:0;position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+.talk-photos figure:first-child{grid-row:span 2}
+.talk-photos img{width:100%;height:100%;object-fit:cover;display:block}
+.talk-clips{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.talk-clips figure{margin:0}
+.talk-clips video{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+.talk-media figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.4}
+.talk-photos figcaption{position:absolute;left:12px;bottom:12px;margin:0;background:var(--paper);color:var(--ink);padding:5px 10px;border-radius:99px;font-size:12px}
+.talk-facts{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.talk-facts li{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px}
+@media (max-width:800px){.talk-clips{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.talk-photos{grid-template-columns:1fr;grid-template-rows:auto}.talk-photos figure:first-child{grid-row:auto}.talk-photos img{aspect-ratio:4/3;height:auto}}
 @media print{header,footer,.wa-float,.ck-bar,.cta-block,.theme-btn{display:none!important}}
 
 /* ---------- Dark mode (set by /assets/theme.js, switched with the header button) ---------- */

@@ -443,6 +443,16 @@ footer{background:var(--night);color:var(--muted-dark);padding:72px 0 28px;overf
 .pf-bar-t i.hot{background:var(--accent)}
 .pf-feature.in .pf-bar-t i{width:var(--w)}
 .pf-bar-v{font-weight:600;color:var(--on-night);text-align:right}
+.pf-f-table{overflow-x:auto;margin:0 0 10px;border:1px solid rgba(245,241,234,.14);border-radius:18px}
+.pf-f-table table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+.pf-f-table caption{text-align:left;padding:16px 18px 6px;color:#A9A398;font-size:13px;line-height:1.4}
+.pf-f-table th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#A9A398;font-weight:600;padding:10px 18px}
+.pf-f-table td{padding:12px 18px;border-top:1px solid rgba(245,241,234,.1);color:#CFC9BE}
+.pf-f-table td:last-child{color:var(--on-night);font-weight:600}
+.pf-f-table tr.tot td{color:var(--on-night);font-weight:700;border-top:1px solid rgba(245,241,234,.3)}
+.pf-f-table tr.tot td:last-child{color:var(--accent)}
+@media (max-width:600px){.pf-f-table table{min-width:0;font-size:12.5px}.pf-f-table th,.pf-f-table td{padding:9px 6px}.pf-f-table th{font-size:10px;letter-spacing:.04em}.pf-f-table caption{padding:12px 10px 4px}}
+.pf-f-note{color:#A9A398;font-size:13px;margin:0 0 36px;max-width:820px}
 .pf-f-story{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;border-top:1px solid rgba(245,241,234,.14);padding-top:32px}
 .pf-f-story h3{font-size:20px;margin-bottom:10px;color:var(--on-night)}
 .pf-f-story p,.pf-f-story li{color:#CFC9BE;font-size:16px}

@@ -3,7 +3,7 @@
 Owner: Mohammed Safwan. He has no coding knowledge, so explain everything in plain, simple language and do the technical work for him. Live at https://safwandigital.com (domain on Hostinger; that Hostinger account also hosts his client sites — never touch them).
 
 ## Positioning (keep consistent everywhere)
-- Full-time digital marketer at "a digital marketing agency in Bangalore", working remotely from Palakkad, Kerala. The agency is ThinkB (spelled "ThinkB"). Only the portfolio and llms.txt name it, as "Done at ThinkB", and only for VSH Hospital, Ara Skin Clinic and Eterna Vita. All other case studies are his own work: give them no agency credit.
+- Full-time digital marketer at "a digital marketing agency in Bangalore", working remotely from Palakkad, Kerala. The agency is ThinkB (spelled "ThinkB"). Only the portfolio and llms.txt name it, as "Done at ThinkB", and only for VSH Hospital, Ara Skin Clinic and Eterna Vita. The VSH entry uses the longer credit "Delivered for VSH Hospital as part of my work at ThinkB Creative Agency, Bangalore." All other case studies are his own work: give them no agency credit.
 - Freelance on the side: mainly 1–2 hour consultations; full projects only rarely. Never call him a full-time freelancer.
 - In digital marketing since 2021 (BA English → academy course → self-taught via agency, in-house, freelance).
 - A digital marketing generalist (Meta Ads, Google Ads, SEO, AI search), NOT a specialist. Never call him a specialist; healthcare and B2B are the industries he knows best.

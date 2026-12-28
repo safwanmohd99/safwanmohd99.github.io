@@ -53,14 +53,35 @@ if (matchMedia('(hover: hover)').matches) document.querySelectorAll('.focus').fo
   card.style.setProperty('--y', e.clientY - r.top + 'px');
 }));
 
-// portfolio: filters, case study pop-up, image viewer, count-up numbers
+// homepage photo: the cutout and result cards move a few pixels with the mouse
+const hxFig = document.querySelector('.hx-fig');
+if (hxFig && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  hxFig.closest('section').addEventListener('pointermove', e => {
+    hxFig.style.setProperty('--mx', (e.clientX / innerWidth * 2 - 1).toFixed(2));
+    hxFig.style.setProperty('--my', (e.clientY / innerHeight * 2 - 1).toFixed(2));
+  }, {passive: true});
+}
+
+// case study pages: mark the section you're reading in the side list
+const toc = [...document.querySelectorAll('.cp-toc a')];
+if (toc.length && 'IntersectionObserver' in window) {
+  const mark = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) toc.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
+  }), {rootMargin: '-25% 0px -65% 0px'});
+  document.querySelectorAll('.cp-sec').forEach(sec => mark.observe(sec));
+}
+
+// portfolio: filters and case study pop-up
 const pfGrid = document.querySelector('.pf-grid');
 if (pfGrid) {
   const cases = [...pfGrid.querySelectorAll('.cs')];
   document.querySelectorAll('.pf-filter').forEach(btn => btn.addEventListener('click', () => {
     document.querySelectorAll('.pf-filter').forEach(b => { b.classList.toggle('on', b === btn); b.setAttribute('aria-pressed', b === btn); });
     const f = btn.dataset.filter;
-    cases.forEach(c => c.classList.toggle('out', f !== 'all' && !c.dataset.tags.split(' ').includes(f)));
+    cases.forEach(c => {
+      c.classList.toggle('out', f !== 'all' && !c.dataset.tags.split(' ').includes(f));
+      c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
+    });
   }));
 
   const dlg = document.querySelector('.cs-dialog'), dBody = dlg.querySelector('.cs-d-body');
@@ -79,23 +100,37 @@ if (pfGrid) {
   };
   cases.forEach(cs => {
     const card = cs.querySelector('.cs-card');
-    card.addEventListener('click', e => { e.preventDefault(); openCase(cs); });
+    // cards without pop-up content link to their own page
+    if (cs.querySelector('.cs-body')) card.addEventListener('click', e => { e.preventDefault(); openCase(cs); });
     if (matchMedia('(hover: hover)').matches) card.addEventListener('pointermove', e => {
       const r = card.getBoundingClientRect();
       card.style.setProperty('--x', e.clientX - r.left + 'px'); card.style.setProperty('--y', e.clientY - r.top + 'px');
     });
   });
+  // brand names in the SEO section open the same pop-ups
+  document.querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', e => {
+    const c = cases.find(x => x.id === a.dataset.open);
+    if (c) { e.preventDefault(); openCase(c); }
+  }));
   dlg.querySelector('.cs-close').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', () => history.replaceState(null, '', location.pathname));
-  const fromHash = cases.find(c => '#' + c.id === location.hash);
-  if (fromHash) openCase(fromHash);
+  // old links like /portfolio/#vsh-hospital still work: open the pop-up, or go to the case study's own page
+  const fromHash = location.hash && cases.find(c => [c.id, c.dataset.alias].includes(location.hash.slice(1)));
+  if (fromHash) {
+    if (fromHash.querySelector('.cs-body')) openCase(fromHash);
+    else location.replace(fromHash.querySelector('.cs-card').href);
+  }
+}
 
+// screenshots: tap to see them full size (portfolio pop-ups and case study pages)
+if (document.querySelector('.cs-lightbox')) {
+  const dlg = document.querySelector('.cs-dialog');
   const lb = document.querySelector('.cs-lightbox'), lbImg = lb.querySelector('img');
   let lastImg = null;
   const openImg = img => {
     lastImg = img; lbImg.src = img.src; lbImg.alt = img.alt; lb.hidden = false;
-    (dlg.open ? dlg : document.body).appendChild(lb);
+    (dlg?.open ? dlg : document.body).appendChild(lb);
     lb.querySelector('button').focus();
   };
   const closeImg = () => { lb.hidden = true; lastImg?.focus(); };
@@ -110,24 +145,6 @@ if (pfGrid) {
   });
   lb.addEventListener('click', closeImg);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) { e.preventDefault(); closeImg(); } });
-
-  const feat = document.querySelector('.pf-feature');
-  if (feat) {
-    const run = () => {
-      feat.classList.add('in');
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      feat.querySelectorAll('[data-count]').forEach(el => {
-        const end = +el.dataset.count, dec = +(el.dataset.dec || 0), suf = el.dataset.suf || '', t0 = performance.now();
-        const step = now => { const p = Math.min(1, (now - t0) / 1200), v = end * (1 - Math.pow(1 - p, 3));
-          el.textContent = v.toFixed(dec) + suf; if (p < 1) requestAnimationFrame(step); };
-        requestAnimationFrame(step);
-      });
-    };
-    if ('IntersectionObserver' in window) {
-      const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { run(); o.disconnect(); } }, {threshold: .3});
-      o.observe(feat);
-    } else run();
-  }
 }
 
 // contact form: sends to email via FormSubmit without leaving the page
@@ -245,7 +262,7 @@ document.addEventListener('click', e => {
   if (a && e.clientX) popEnquiry(e.clientX, e.clientY);
 });
 if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const LOCK = 'a.btn, .links a, .brand, a.row, a.post, .cs-card, a.extra, .direct a, .seo-chips a, summary, .pf-filter, .cs-tabs button, .theme-btn, .jump a, a.link, .foot-top a, .wa-float, .pf-jump, .sk-copy, form button, .reel, .ig-follow, .crumbs a, .ck-reset, .ck-list label';
+  const LOCK = 'a.btn, .links a, .brand, a.row, a.post, .cs-card, .wk, .hx-chip, .cp-toc a, a.extra, .direct a, .seo-chips a, summary, .pf-filter, .cs-tabs button, .theme-btn, .jump a, a.link, .foot-top a, .wa-float, .pf-jump, .sk-copy, form button, .reel, .ig-follow, .crumbs a, .ck-reset, .ck-list label';
   const SKIP = 'input, textarea, select, label, dialog, .cs-lightbox';
   const box = document.createElement('div');
   box.className = 'tgt-cursor';

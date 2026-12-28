@@ -919,6 +919,8 @@ header .theme-btn{margin-left:14px}
 @media (max-width:1000px){.cp-body{grid-template-columns:1fr;gap:40px}.cp-toc{position:static;display:flex;flex-wrap:wrap;gap:8px}.cp-toc p{flex-basis:100%;margin:0}.cp-toc a{border:1px solid var(--line);border-radius:99px;padding:8px 14px}.cp-toc a.on{border-color:var(--line);color:var(--muted)}.cp-stats{grid-template-columns:1fr 1fr}.cp-stats div:nth-child(2){border-right:0}.cp-stats div:nth-child(3){padding-left:0}.cp-stats div:nth-child(n+3){border-top:1px solid var(--line);margin-top:24px}}
 @media (max-width:600px){.cp-top{margin-top:32px}.cp-top .shot{aspect-ratio:4/3;border-radius:20px}.cp-top .shot .proof{right:14px;bottom:14px;width:58%;border-width:3px}.cp-stats{margin-top:36px}.cp-stats div{padding-right:12px}.cp-stats div+div{padding-left:14px}.cp-stats div:nth-child(3){padding-left:0}.cp-sec{padding-bottom:56px}.cp-sec .seo-shots,.cp-sec .seo-shots-4{grid-template-columns:1fr}.cp-next{grid-template-columns:1fr}}
 
+[data-theme="dark"] .pf-filter.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
 /* footer name across the full width */
 .wordmark{font-size:clamp(84px,30.2vw,372px);line-height:.78;margin-left:-.03em;padding-bottom:.03em}
 

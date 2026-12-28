@@ -864,7 +864,6 @@ header .theme-btn{margin-left:14px}
 @media (hover:hover){
   .wk:hover .shot>img:first-child,.cs-card:hover .shot>img:first-child{transform:scale(1.04);filter:brightness(.72)}
   .wk:hover .proof{width:84%;right:8%;bottom:14%}
-  .cs-card:hover .proof{width:86%;right:7%;bottom:12%}
   .cs-card:hover .shot>img.proof{transform:none}
 }
 @media (max-width:760px){.wk-grid{grid-template-columns:1fr;gap:40px}.wk-text{grid-template-columns:auto 1fr}.wk-text .arr{display:none}}
@@ -873,8 +872,10 @@ header .theme-btn{margin-left:14px}
 .cs-thumb.shot{border:0;border-radius:14px;aspect-ratio:16/10}
 .cs-thumb.shot .proof{right:12px;bottom:12px;width:48%;border-width:2px;border-radius:9px}
 .cs.wide{grid-column:span 2}
-.cs.wide .cs-thumb{aspect-ratio:auto;flex:1;min-height:250px}
+.cs.wide .cs-thumb{aspect-ratio:auto;flex:1;min-height:340px}
+.cs.wide .cs-thumb.shot .proof{width:40%}
 .cs.wide .cs-thumb>img:first-child{position:absolute;inset:0}
+@media (hover:hover){.cs .cs-card:hover .cs-thumb.shot .proof{width:86%;right:7%;bottom:12%}.cs.wide .cs-card:hover .cs-thumb.shot .proof{width:58%;right:4%;bottom:7%}}
 .cs.wide h3{font-size:clamp(26px,2.6vw,34px)}
 .cs.wide .cs-result b{font-size:44px;color:var(--accent-ink)}
 .cs-ext{font-size:13px;font-weight:500;color:var(--muted)}
